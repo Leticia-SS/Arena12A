@@ -5,7 +5,7 @@ export const migueru: Character = {
   name: 'Migueru',
   title: 'Tamashi User · Tank',
   universe: 'DREAMS',
-  portrait: '/characters/migueru.png',
+  portrait: '/characters/migueru-lancelot/portrait.png',
   types: ['Metal'],
   hp: 18,
   sanity: 14,

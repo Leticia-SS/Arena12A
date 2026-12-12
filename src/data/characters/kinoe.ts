@@ -15,7 +15,7 @@ export const kinoe: Character = {
   name: 'Kinoe',
   title: 'Tamashi User · Prowler',
   universe: 'DREAMS',
-  portrait: '/characters/kinoe.png',
+  portrait: '/characters/kinoe-sogenbi/portrait.png',
   types: ['Chemya', 'Soul'],
   hp: 14,
   sanity: 11,

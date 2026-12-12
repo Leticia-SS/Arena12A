@@ -1,111 +1,124 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --paper: #eadfc4;
+  --card: #fffdf3;
+  --ink: #1d1a17;
+  --wine: #571a0f;
+  --band: #1f2125;
+  --soft: #e4d7b6;
+  --muted: #5f564b;
+  --gold: #e8a100;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* uma cor por jogador (J1 a J4) */
+  --p1: #b92f2f;
+  --p2: #1f5fae;
+  --p3: #2f7d3a;
+  --p4: #7a3fa0;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.5; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+h1, h2, h3, p { margin: 0 0 8px; }
+
+/* ---------- botões e blocos básicos ---------- */
+.btn { border: 2px solid var(--ink); background: var(--wine); color: #fff; padding: 9px 16px; font-weight: 700; }
+.btn.secondary { background: var(--card); color: var(--ink); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.between { justify-content: space-between; }
+.center { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.card {
+  width: min(440px, 100%); display: flex; flex-direction: column; gap: 12px;
+  align-items: center; text-align: center; background: var(--card);
+  border: 4px solid var(--ink); padding: 36px 24px;
+}
+.card .btn { width: 240px; }
+.home h1 { font-size: 52px; line-height: 1; }
+.home h1 span { display: block; font-size: 28px; color: var(--p2); }
+.page { width: min(1080px, 100% - 32px); margin: 0 auto; padding: 24px 0; display: flex; flex-direction: column; gap: 16px; }
+.page.narrow { width: min(680px, 100% - 32px); }
+.page.narrow .btn { align-self: flex-start; }
+input[type='search'] { border: 2px solid var(--ink); background: var(--card); padding: 8px 10px; }
+.notice { background: #fff0ec; border: 2px solid var(--p1); padding: 10px; }
+
+/* ---------- retrato (com letra no lugar quando falta a imagem) ---------- */
+.portrait-img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #fff; }
+.portrait-fallback {
+  display: grid; place-items: center; width: 100%; aspect-ratio: 1;
+  background: var(--band); color: #fff; font-size: 32px; font-weight: 700;
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+/* ---------- vagas dos jogadores (mini resumo) ---------- */
+.slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.slot {
+  display: flex; gap: 12px; text-align: left; background: var(--card);
+  border: 3px solid var(--c); padding: 10px; min-height: 112px;
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+.slot.on { box-shadow: 0 0 0 4px var(--gold); }
+.slot.idle { opacity: 0.45; border-style: dashed; }
+.slot-img { position: relative; width: 92px; flex: none; border: 3px solid var(--c); align-self: flex-start; }
+.slot-img .portrait-fallback { font-size: 28px; }
+.slot-tag { position: absolute; top: 0; left: 0; background: var(--c); color: #fff; font-size: 12px; padding: 2px 6px; }
+.slot-info { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.slot-info strong { font-size: 20px; }
+.slot-stats { font-size: 13px; color: var(--muted); }
+.character-stats { display: inline-flex; align-items: center; gap: 0.75em; line-height: 1; vertical-align: middle; }
+.character-stat { display: inline-flex; align-items: center; gap: 0.3em; line-height: 1; white-space: nowrap; }
+.character-stat svg { display: block; width: 1em; height: 1em; flex: none; stroke-width: 1.75; }
+.preview .character-stats { align-self: flex-start; }
+.slot-info .btn { padding: 4px 10px; font-size: 13px; margin-top: auto; }
+
+/* ---------- faixa de quem está escolhendo ---------- */
+.banner {
+  background: var(--c, var(--band)); color: #fff; text-align: center;
+  padding: 14px; font-size: 22px; font-weight: 700; letter-spacing: 0.04em;
+  border: 3px solid var(--ink);
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
+/* ---------- prévia do personagem antes de confirmar (toda na cor do jogador) ---------- */
+.preview { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; background: var(--c); color: #fff; border: 4px solid var(--ink); padding: 14px; }
+/* aviso pequeno: só do tamanho do texto, não ocupa a linha toda */
+.preview.waiting { align-self: flex-start; padding: 8px 18px; border-width: 3px; font-size: 16px; font-weight: 700; letter-spacing: 0.06em; }
+.preview .preview-img { width: 120px; border: 3px solid #fff; }
+.preview .preview-info { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 4px; }
+.preview h2 { font-size: 26px; margin: 0; }
+.preview .slot-stats { color: rgb(255 255 255 / 0.85); }
+.preview .preview-actions { display: flex; flex-direction: column; gap: 8px; }
+.preview .preview-actions .confirm { background: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { border: 2px solid var(--ink); background: var(--card); color: var(--ink); padding: 1px 8px; font-size: 12px; font-weight: 700; }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* ---------- universos (abas que expandem) ---------- */
+.universe { background: #a49d8e; border: 3px solid var(--band); }
+.universe summary {
+  background: var(--band); color: #fff; text-align: center; letter-spacing: 0.3em;
+  padding: 10px; font-weight: 700; cursor: pointer; list-style: none;
+}
+.universe summary::-webkit-details-marker { display: none; }
+.universe summary::after { content: '  ▾'; }
+.universe[open] summary::after { content: '  ▴'; }
+.universe summary small { letter-spacing: 0; opacity: 0.7; margin-left: 8px; }
+.roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; padding: 12px; }
+.pick { position: relative; padding: 0; border: 3px solid var(--ink); background: #fff; display: flex; flex-direction: column; text-align: left; }
+.pick:hover { transform: translateY(-2px); }
+.pick.selected { outline: 4px solid var(--gold); }
+.pick span { padding: 4px; font-weight: 700; font-size: 13px; }
+.pick .tags { position: absolute; top: 2px; left: 2px; display: flex; gap: 2px; }
+.pick .tags b { color: #fff; font-size: 11px; padding: 2px 4px; background: var(--c); }
+
+@media (max-width: 860px) {
+  .slots { grid-template-columns: 1fr; }
+  .preview { flex-direction: column; align-items: flex-start; }
 }

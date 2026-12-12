@@ -5,14 +5,14 @@ export const kurusu: Character = {
   name: 'Kurusu',
   title: 'Tamashi User · Brawler',
   universe: 'DREAMS',
-  portrait: '/characters/kurusu.png',
+  portrait: '/characters/kurusu-tengu/portrait.png',
   types: ['Mystic'],
   hp: 15,
   sanity: 14,
   speed: 18,
   die: 20,
   armor: 0,
-  tamashi: { name: 'Tengu', portrait: '/characters/tengu.png', hp: 5 },
+  tamashi: { name: 'Tengu', portrait: '/characters/kurusu-tengu/art.png', hp: 5 },
 
   moves: [
     /* ---------- golpes do Kurusu ---------- */
