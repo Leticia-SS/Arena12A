@@ -1,0 +1,392 @@
+{
+  "id": "migueru-lancelot",
+  "name": "Migueru & Lancelot",
+  "user_name": "Migueru",
+  "partner_name": "Lancelot",
+  "title": "Tamashi User, Tank",
+  "universe": "DREAMS",
+  "difficulty": 1,
+  "types": [
+    "metal"
+  ],
+  "portrait": "migueru-lancelot/portrait.png",
+  "art": "migueru-lancelot/art.png",
+  "health": 18,
+  "sanity": 14,
+  "tamashi": 10,
+  "speed": 10,
+  "die": 20,
+  "effects": {
+    "armor": 6,
+    "armorSlows": true
+  },
+  "abilities": [
+    {
+      "name": "Rooted Feet",
+      "text": "The fighter can only be downed if they flinch."
+    },
+    {
+      "name": "Tin Man",
+      "text": "At the start of the battle, place 6 Armor Tokens at Migueru's sheet. For each two Armor Tokens he has, his Speed is decreased by 1. When Migueru takes damage, discard Armor Tokens instead of Health."
+    }
+  ],
+  "moves": [
+    {
+      "section": "Weapon Moves",
+      "min": 6,
+      "name": "Sword Slash",
+      "element": "metal",
+      "category": "physical",
+      "range": "close",
+      "text": "Sharp. Slash with your sword (1d4). Crit: Stab with the sword (1d10).",
+      "tags": [
+        "Sharp"
+      ],
+      "effects": {
+        "user": "self",
+        "target": "enemy",
+        "onHit": [
+          {
+            "type": "damage",
+            "dice": "1d4"
+          }
+        ],
+        "onCrit": [
+          {
+            "type": "damage",
+            "dice": "1d10"
+          }
+        ],
+        "onMiss": []
+      }
+    },
+    {
+      "section": "Weapon Moves",
+      "min": 9,
+      "name": "Shield Slam",
+      "element": "metal",
+      "category": "physical",
+      "range": "shortDash",
+      "text": "Blunt. Guard. Dash, shield-headed (1d2). High priority. Crit: 1d4. Miss: Turn Vulnerable.",
+      "tags": [
+        "Blunt",
+        "Guard",
+        "High priority",
+        "Vulnerable"
+      ],
+      "effects": {
+        "user": "self",
+        "target": "enemy",
+        "onHit": [
+          {
+            "type": "damage",
+            "dice": "1d2"
+          }
+        ],
+        "onCrit": [
+          {
+            "type": "damage",
+            "dice": "1d4"
+          }
+        ],
+        "onMiss": [
+          {
+            "type": "vulnerable",
+            "to": "self"
+          }
+        ]
+      }
+    },
+    {
+      "section": "Weapon Moves",
+      "min": 12,
+      "name": "Withstand",
+      "element": "armor",
+      "category": "special",
+      "range": "self",
+      "text": "Counter, Beambuster. Cross arms to endure a stronger attack. Spend 5 Armor Tokens: Free Action.",
+      "tags": [
+        "Counter",
+        "Beambuster",
+        "Free Action"
+      ],
+      "effects": {
+        "user": "self",
+        "target": "defense",
+        "defense": "counter",
+        "onHit": [],
+        "onCrit": [],
+        "onMiss": []
+      }
+    },
+    {
+      "section": "User Moves",
+      "min": 6,
+      "name": "Evoke",
+      "element": "armor",
+      "category": "status",
+      "range": "close",
+      "text": "Summon your Tamashi's physical form, unlocking Tamashi moves. Crit: Quick Action.",
+      "tags": [
+        "Quick Action"
+      ],
+      "effects": {
+        "user": "self",
+        "target": "self",
+        "onHit": [
+          {
+            "type": "summon"
+          }
+        ],
+        "onCrit": [
+          {
+            "type": "summon"
+          },
+          {
+            "type": "quick"
+          }
+        ],
+        "onMiss": []
+      }
+    },
+    {
+      "section": "User Moves",
+      "min": 9,
+      "name": "Victory Cry",
+      "element": "light",
+      "category": "special",
+      "range": "long",
+      "text": "Follow-up: After a foe takes a crit. Heal allies (1d4). High priority. On foe downed, heal x2.",
+      "tags": [
+        "Follow-up",
+        "High priority",
+        "Heal"
+      ],
+      "effects": null
+    },
+    {
+      "section": "User Moves",
+      "min": 9,
+      "name": "Horse Ride",
+      "element": "armor",
+      "category": "status",
+      "range": "self",
+      "text": "Enter Mounted. After Shiny Knight, dismount and turn Vulnerable. Crit: Quick Action.",
+      "tags": [
+        "Quick Action",
+        "Vulnerable"
+      ],
+      "effects": null
+    },
+    {
+      "section": "User Moves",
+      "min": 9,
+      "name": "Plate Repairs",
+      "element": "metal",
+      "category": "status",
+      "range": "self",
+      "text": "Replendish 1d4 Armor Tokens. Fails if Migueru has more than 6 Armor Tokens. Crit: Quick Action.",
+      "tags": [
+        "Quick Action"
+      ],
+      "effects": {
+        "user": "self",
+        "target": "self",
+        "maxArmor": 6,
+        "onHit": [
+          {
+            "type": "armor",
+            "dice": "1d4"
+          }
+        ],
+        "onCrit": [
+          {
+            "type": "armor",
+            "dice": "1d4"
+          },
+          {
+            "type": "quick"
+          }
+        ],
+        "onMiss": []
+      }
+    },
+    {
+      "section": "User Moves",
+      "min": 15,
+      "name": "Steel Fort",
+      "element": "metal",
+      "category": "status",
+      "range": "self",
+      "text": "If Armor Tokens = 3, gain 6 extra Armor Tokens. Turn Immobile as long as Armor Tokens = 6+. Spend a turn to undo it.",
+      "tags": [
+        "Immobile"
+      ],
+      "effects": null
+    },
+    {
+      "section": "Tamashi Moves",
+      "min": 6,
+      "name": "Knight's Fury",
+      "element": "metal",
+      "category": "physical",
+      "range": "shortDash",
+      "text": "Sharp. Lancelot attacks furiously (3d2). Miss: Turn Vulnerable. All Hits: 1d4. Crit: 1d6.",
+      "tags": [
+        "Sharp",
+        "Vulnerable"
+      ],
+      "effects": null
+    },
+    {
+      "section": "Tamashi Moves",
+      "min": 9,
+      "name": "Knight's Shield",
+      "element": "metal",
+      "category": "physical",
+      "range": "mid",
+      "text": "High priority. Lancelot takes a hit for an ally. Crit: Counter it, attacker turns Vulnerable.",
+      "tags": [
+        "High priority",
+        "Counter",
+        "Vulnerable"
+      ],
+      "effects": null
+    },
+    {
+      "section": "Tamashi Moves",
+      "min": 9,
+      "name": "Knight's Rally",
+      "element": "metal",
+      "category": "status",
+      "range": "long",
+      "text": "Sound. A war cry. Allies gain advantage. Allied Knights also become Focused.",
+      "tags": [
+        "Sound",
+        "Advantage",
+        "Focused"
+      ],
+      "effects": null
+    },
+    {
+      "section": "Tamashi Moves",
+      "min": 12,
+      "name": "Sword Spin",
+      "element": "metal",
+      "category": "physical",
+      "range": "mid",
+      "text": "Sharp. Low priority. Lancelot spins his sword in a radius. Hit: 1d8. Superarmor.",
+      "tags": [
+        "Sharp",
+        "Low priority",
+        "Superarmor"
+      ],
+      "effects": {
+        "user": "tamashi",
+        "target": "enemy",
+        "onHit": [
+          {
+            "type": "damage",
+            "dice": "1d8"
+          }
+        ],
+        "onCrit": [],
+        "onMiss": []
+      }
+    },
+    {
+      "section": "Tamashi Moves",
+      "min": 15,
+      "name": "Shiny Knight",
+      "element": "metal",
+      "category": "physical",
+      "range": "longDash",
+      "text": "Pierce. Lancelot's own dashing joust (d10). Superarmor. Hit: Push. Then, turn Vulnerable.",
+      "tags": [
+        "Pierce",
+        "Superarmor",
+        "Push",
+        "Vulnerable"
+      ],
+      "effects": {
+        "user": "tamashi",
+        "target": "enemy",
+        "onHit": [
+          {
+            "type": "damage",
+            "dice": "1d10"
+          },
+          {
+            "type": "vulnerable",
+            "to": "self"
+          }
+        ],
+        "onCrit": [],
+        "onMiss": []
+      }
+    }
+  ],
+  "spectacle": {
+    "name": "FOR JUSTICE!!!",
+    "text": "Migueru enters Horseback mode and dashes three times, to any directions, with Superarmor. If a target is hit, deal 1d4 Blunt damage."
+  },
+  "finisher": {
+    "cost": 18,
+    "name": "The Valiant Ride"
+  },
+  "traits": [
+    {
+      "name": "Defender",
+      "note": null,
+      "text": "Fighter has high priority when moving to take a hit for an ally."
+    },
+    {
+      "name": "Heavyweight",
+      "note": "Armor only",
+      "text": "Fighter is only Pushed, Pulled or Launched half the usual distance."
+    },
+    {
+      "name": "Knight",
+      "note": null,
+      "text": "After landing any move with Superarmor, turn Focused."
+    }
+  ],
+  "add_ons": [
+    {
+      "name": "Pencil Case",
+      "image": null,
+      "flavor": "Reminds him of the first time he met Akira.",
+      "text": "The first time Migueru will turn Vulnerable, turn Focused instead."
+    },
+    {
+      "name": "Cool Manga",
+      "image": null,
+      "flavor": "The Dreamscape was a chance for Migueru to be like his favorite manga character!",
+      "text": "Knight's Shield: Guard."
+    },
+    {
+      "name": "Hospital Bill",
+      "image": null,
+      "flavor": "An expensive reminder of an unfunny joke.",
+      "text": "Migueru is Guarded against the hit he might take from Sword Spin."
+    },
+    {
+      "name": "Forge Hammer",
+      "image": null,
+      "flavor": "Migueru had set up a forge in the Castle in his Dreamscape.",
+      "text": "When Migueru uses Plate Repairs, he replenishes a minimum of 2 tokens."
+    },
+    {
+      "name": "Mechanical Pencil",
+      "image": null,
+      "flavor": "\"JUUUUUUSTICE!\" -Migueru",
+      "text": "Shiny Knight: Costs 12, is Erratic. May be made Low Priority to avoid Erratic."
+    },
+    {
+      "name": "Wishful Drawing",
+      "image": null,
+      "flavor": "\"Chang... I just want everyone to be happy! Why is that so hard?!\" -Migueru",
+      "text": "Knight's Rally: Makes all allies Focused, not just Knights. On a Crit: Allies heal 1d4 Health."
+    }
+  ]
+}

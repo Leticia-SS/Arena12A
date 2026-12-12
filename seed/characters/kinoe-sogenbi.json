@@ -1,270 +1,182 @@
 {
-    "id": "kinoe-sogenbi",
-    "name": "Kinoe & Sogenbi",
-    "user_name": "Kinoe",
-    "partner_name": "Sogenbi",
-    "title": "Tamashi User, Prowler",
-    "universe": "DREAMS",
-    "difficulty": 5,
-    "types": [
-        "chemya",
-        "soul"
-    ],
-    "portrait": "kinoe-sogenbi/portrait.png",
-    "art": "kinoe-sogenbi/art.png",
-    "health": 14,
-    "sanity": 11,
-    "tamashi": 1,
-    "speed": 20,
-    "die": 20,
-    "abilities": [
-        {
-            "name": "Masochist",
-            "text": "On taking a crit, regain 1 Sanity instead of losing it. Halve every Horror damage taken."
-        },
-        {
-            "name": "Weights of Guilt",
-            "text": "Sogenbi may take a hit for Kinoe through Play Dead. If it does, it is removed from the battle, but in exchange, the attacker becomes Guilty. Guilt works like Badly Poisoned, except it deals Sanity damage instead. To get rid of Guilt, a fighter must roll a d10 as a Free Action to Come Clean, then lose that amount of either Health or Sanity. If the fighter fails or can not do that, Kinoe's next move is a Sure Crit.\n\nIf a target who previously had Guilt is Defeated, Sogenbi respawns."
-        }
-    ],
-    "moves": [
-        {
-            "section": "Weapon Moves",
-            "min": 6,
-            "name": "Tekko Claws",
-            "element": "dark",
-            "category": "physical",
-            "range": "shortDash",
-            "text": "Sharp. Slash with claw-like blades (1d2). Hit: Again. Crit: Pierce, 1d6. Backstab: Sure Crit.",
-            "tags": [
-                "Sharp",
-                "Pierce",
-                "Backstab"
-            ],
-            "effects": null
-        },
-        {
-            "section": "Weapon Moves",
-            "min": 9,
-            "name": "Cowardly Slash",
-            "element": "dark",
-            "category": "physical",
-            "range": "dash",
-            "text": "Sharp. Attack (1d2). Hit: Immediately retreat with a dash. Crit: 2d2, Superarmor.",
-            "tags": [
-                "Sharp",
-                "Superarmor"
-            ],
-            "effects": null
-        },
-        {
-            "section": "Weapon Moves",
-            "min": 12,
-            "name": "Claw Block",
-            "element": "metal",
-            "category": "physical",
-            "range": "self",
-            "text": "Counter. Cross your claws to block. If successful, Riposte. Fail: Turn Vulnerable.",
-            "tags": [
-                "Counter",
-                "Riposte"
-            ],
-            "effects": null
-        },
-        {
-            "section": "User Moves",
-            "min": 6,
-            "name": "Hit Me!",
-            "element": "soul",
-            "category": "status",
-            "range": "self",
-            "text": "Quick Action. Kinoe is Marked. On being hit: Attacker is Marked, combo Play Dead.",
-            "tags": [
-                "Quick Action",
-                "Marked",
-                "Combo"
-            ],
-            "effects": null
-        },
-        {
-            "section": "User Moves",
-            "min": 9,
-            "name": "Shadow Stitch",
-            "element": "chemya",
-            "category": "status",
-            "range": "self",
-            "text": "Close flesh wounds with darkness. Heal 1d4 Health, discard harmful conditions. Crit: 1d6.",
-            "tags": [
-                "Heal"
-            ],
-            "effects": null
-        },
-        {
-            "section": "User Moves",
-            "min": 12,
-            "name": "Play Nice",
-            "element": "dark",
-            "category": "status",
-            "range": "self",
-            "text": "High priority. Feign friendliness. Attacker takes 1d6 horror unless Sadistic. Crit: Guard.",
-            "tags": [
-                "High priority",
-                "Horror",
-                "Guard"
-            ],
-            "effects": null
-        },
-        {
-            "section": "User Moves",
-            "min": 9,
-            "name": "Mania",
-            "element": "dark",
-            "category": "special",
-            "range": "self",
-            "text": "Guard. On being hit: leak Atma (1d2). Then, changes Tekko Claws to Soul-type for a turn.",
-            "tags": [
-                "Guard",
-                "Atma"
-            ],
-            "effects": null
-        },
-        {
-            "section": "User Moves",
-            "min": 9,
-            "name": "Like a Ghost",
-            "element": "chemya",
-            "category": "special",
-            "range": "self",
-            "text": "If target Guilty: Quick Action. Lingers, turn Invisible until they get rid of Guilt.",
-            "tags": [
-                "Quick Action",
-                "Lingers",
-                "Invisible",
-                "Guilty"
-            ],
-            "effects": null
-        },
-        {
-            "section": "User Moves",
-            "min": 12,
-            "name": "Guilt Trip",
-            "element": "chemya",
-            "category": "special",
-            "range": "sight",
-            "text": "If target Guilty: Target takes 1d6 Horror damage.",
-            "tags": [
-                "Guilty",
-                "Horror"
-            ],
-            "effects": null
-        },
-        {
-            "section": "User Moves",
-            "min": 12,
-            "name": "It's Your Fault",
-            "element": "soul",
-            "category": "special",
-            "range": "sight",
-            "text": "Lingers. If target Guilty: If target rolls to Come Clean, Guilt is rolled with disadvantage.",
-            "tags": [
-                "Lingers",
-                "Guilty",
-                "Disadvantage"
-            ],
-            "effects": null
-        },
-        {
-            "section": "Partner Moves",
-            "min": 12,
-            "name": "Floating Lights",
-            "element": "chemya",
-            "category": "special",
-            "range": "mid",
-            "text": "In mid radius, foes test for Mesmerized. Play Dead costs 09 against Mesmerized foes.",
-            "tags": [
-                "Radius",
-                "Mesmerized"
-            ],
-            "effects": null
-        },
-        {
-            "section": "Partner Moves",
-            "min": 12,
-            "name": "Play Dead",
-            "element": "chemya",
-            "category": "special",
-            "range": "self",
-            "text": "High priority. Sogenbi takes an attack and infects attacker with Guilt. Payoff: Advantage.",
-            "tags": [
-                "High priority",
-                "Guilty",
-                "Payoff",
-                "Advantage"
-            ],
-            "effects": null
-        }
-    ],
-    "spectacle": {
-        "name": "Please Don't Hurt Me...!",
-        "text": "High priority. Forces a target to attack Kinoe (including with Spectacles). If Sogenbi is active, it takes the hit instead, triggering Guilt on the attacker."
+  "id": "kinoe-sogenbi",
+  "name": "Kinoe & Sogenbi",
+  "user_name": "Kinoe",
+  "partner_name": "Sogenbi",
+  "title": "Tamashi User, Prowler",
+  "universe": "DREAMS",
+  "difficulty": 5,
+  "types": ["chemya", "soul"],
+  "portrait": "kinoe-sogenbi/portrait.png",
+  "art": "kinoe-sogenbi/art.png",
+
+  "health": 14,
+  "sanity": 11,
+  "tamashi": 1,
+  "speed": 20,
+  "die": 20,
+
+  "abilities": [
+    {
+      "name": "Masochist",
+      "text": "On taking a crit, regain 1 Sanity instead of losing it. Halve every Horror damage taken."
     },
-    "finisher": {
-        "cost": 18,
-        "name": "Drowning Weights"
+    {
+      "name": "Weights of Guilt",
+      "text": "Sogenbi may take a hit for Kinoe through Play Dead. If it does, it is removed from the battle, but in exchange, the attacker becomes Guilty. Guilt works like Badly Poisoned, except it deals Sanity damage instead. To get rid of Guilt, a fighter must roll a d10 as a Free Action to Come Clean, then lose that amount of either Health or Sanity. If the fighter fails or can not do that, Kinoe's next move is a Sure Crit.\n\nIf a target who previously had Guilt is Defeated, Sogenbi respawns."
+    }
+  ],
+
+  "moves": [
+    {
+      "section": "Weapon Moves",
+      "min": 6,
+      "name": "Tekko Claws",
+      "element": "dark",
+      "category": "physical",
+      "range": "shortDash",
+      "text": "Sharp. Slash with claw-like blades (1d2). Hit: Again. Crit: Pierce, 1d6. Backstab: Sure Crit.",
+      "tags": ["Sharp", "Pierce", "Backstab"],
+      "effects": null
     },
-    "traits": [
-        {
-            "name": "Darkbound",
-            "note": null,
-            "text": "Fighter ignores Sight debuffs from Darkness."
-        },
-        {
-            "name": "Sadistic",
-            "note": null,
-            "text": "On Crits, fighter restores 1 Sanity. Fighter is immune to effects of Guilt."
-        },
-        {
-            "name": "Scaredy Cat",
-            "note": null,
-            "text": "After the fighter is hit, they gain Haste for the next turn."
-        }
-    ],
-    "add_ons": [
-        {
-            "name": "Dead Rat",
-            "image": "kinoe-sogenbi/add-ons/dead-rat.png",
-            "flavor": "The cave was gross. The Knight wondered why would Akira be there.",
-            "text": "   All enemy fighters start the battle with 1d4 less Sanity."
-        },
-        {
-            "name": "White Mask",
-            "image": null,
-            "flavor": "His preferred face, pale as a ghost.",
-            "text": "Select a fighter. They start the battle inflicted by *Guilt* (unless immune)."
-        },
-        {
-            "name": "Headless Rag Doll",
-            "image": null,
-            "flavor": "An effigy of himself, more than sufficient to give them a scare.",
-            "text": "After a target is inflicted by *Guilt*, Kinoe may use *Like a Ghost* as a *Free Follow-up Action*."
-        },
-        {
-            "name": "Ball of Yarn",
-            "image": null,
-            "flavor": "For a few good seconds, Minori Ren thought it was his head.",
-            "text": "When inflicted by *Guilt*, fighters may not Come Clean in the first three turns."
-        },
-        {
-            "name": "Own Blood",
-            "image": null,
-            "flavor": "*“Y-you... What have you done...? Y-you KILLED me...” -Kinoe*",
-            "text": "Replaces *Play Dead* with *Spirit of Guilt*. Inflicting *Guilt* does not remove Sogenbi from the battle.\n*Spirit of Guilt*: Lose ½ current *Health* (to a minimum of 1) to inflict a target with *Guilt*.\n*It’s Your Fault* becomes a follow-up move to *Spirit of Guilt*."
-        },
-        {
-            "name": "Ghostly Light",
-            "image": null,
-            "flavor": "*“Deep down... You know it’s all your fault...!” -Kinoe*",
-            "text": "Disables *Play Dead*. Inflicting *Guilt* does not remove Sogenbi from the battle.\nWhen a fighter turns *Mesmerized*, they are inflicted *Guilt*. Removing *Mesmerized* removes *Guilt*."
-        }
-    ]
+    {
+      "section": "Weapon Moves",
+      "min": 9,
+      "name": "Cowardly Slash",
+      "element": "dark",
+      "category": "physical",
+      "range": "dash",
+      "text": "Sharp. Attack (1d2). Hit: Immediately retreat with a dash. Crit: 2d2, Superarmor.",
+      "tags": ["Sharp", "Superarmor"],
+      "effects": null
+    },
+    {
+      "section": "Weapon Moves",
+      "min": 12,
+      "name": "Claw Block",
+      "element": "metal",
+      "category": "physical",
+      "range": "self",
+      "text": "Counter. Cross your claws to block. If successful, Riposte. Fail: Turn Vulnerable.",
+      "tags": ["Counter", "Riposte"],
+      "effects": null
+    },
+    {
+      "section": "User Moves",
+      "min": 6,
+      "name": "Hit Me!",
+      "element": "soul",
+      "category": "status",
+      "range": "self",
+      "text": "Quick Action. Kinoe is Marked. On being hit: Attacker is Marked, combo Play Dead.",
+      "tags": ["Quick Action", "Marked", "Combo"],
+      "effects": null
+    },
+    {
+      "section": "User Moves",
+      "min": 9,
+      "name": "Shadow Stitch",
+      "element": "chemya",
+      "category": "status",
+      "range": "self",
+      "text": "Close flesh wounds with darkness. Heal 1d4 Health, discard harmful conditions. Crit: 1d6.",
+      "tags": ["Heal"],
+      "effects": null
+    },
+    {
+      "section": "User Moves",
+      "min": 12,
+      "name": "Play Nice",
+      "element": "dark",
+      "category": "status",
+      "range": "self",
+      "text": "High priority. Feign friendliness. Attacker takes 1d6 horror unless Sadistic. Crit: Guard.",
+      "tags": ["High priority", "Horror", "Guard"],
+      "effects": null
+    },
+    {
+      "section": "User Moves",
+      "min": 9,
+      "name": "Mania",
+      "element": "dark",
+      "category": "special",
+      "range": "self",
+      "text": "Guard. On being hit: leak Atma (1d2). Then, changes Tekko Claws to Soul-type for a turn.",
+      "tags": ["Guard", "Atma"],
+      "effects": null
+    },
+    {
+      "section": "User Moves",
+      "min": 9,
+      "name": "Like a Ghost",
+      "element": "chemya",
+      "category": "special",
+      "range": "self",
+      "text": "If target Guilty: Quick Action. Lingers, turn Invisible until they get rid of Guilt.",
+      "tags": ["Quick Action", "Lingers", "Invisible", "Guilty"],
+      "effects": null
+    },
+    {
+      "section": "User Moves",
+      "min": 12,
+      "name": "Guilt Trip",
+      "element": "chemya",
+      "category": "special",
+      "range": "sight",
+      "text": "If target Guilty: Target takes 1d6 Horror damage.",
+      "tags": ["Guilty", "Horror"],
+      "effects": null
+    },
+    {
+      "section": "User Moves",
+      "min": 12,
+      "name": "It's Your Fault",
+      "element": "soul",
+      "category": "special",
+      "range": "sight",
+      "text": "Lingers. If target Guilty: If target rolls to Come Clean, Guilt is rolled with disadvantage.",
+      "tags": ["Lingers", "Guilty", "Disadvantage"],
+      "effects": null
+    },
+    {
+      "section": "Partner Moves",
+      "min": 12,
+      "name": "Floating Lights",
+      "element": "chemya",
+      "category": "special",
+      "range": "mid",
+      "text": "In mid radius, foes test for Mesmerized. Play Dead costs 09 against Mesmerized foes.",
+      "tags": ["Radius", "Mesmerized"],
+      "effects": null
+    },
+    {
+      "section": "Partner Moves",
+      "min": 12,
+      "name": "Play Dead",
+      "element": "chemya",
+      "category": "special",
+      "range": "self",
+      "text": "High priority. Sogenbi takes an attack and infects attacker with Guilt. Payoff: Advantage.",
+      "tags": ["High priority", "Guilty", "Payoff", "Advantage"],
+      "effects": null
+    }
+  ],
+
+  "spectacle": {
+    "name": "Please Don't Hurt Me...!",
+    "text": "High priority. Forces a target to attack Kinoe (including with Spectacles). If Sogenbi is active, it takes the hit instead, triggering Guilt on the attacker."
+  },
+
+  "finisher": {
+    "cost": 18,
+    "name": "Drowning Weights"
+  },
+
+  "traits": [
+    { "name": "Darkbound", "note": null, "text": "Fighter ignores Sight debuffs from Darkness." },
+    { "name": "Sadistic", "note": null, "text": "On Crits, fighter restores 1 Sanity. Fighter is immune to effects of Guilt." },
+    { "name": "Scaredy Cat", "note": null, "text": "After the fighter is hit, they gain Haste for the next turn." }
+  ],
+
+  "add_ons": []
 }

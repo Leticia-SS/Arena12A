@@ -1,0 +1,463 @@
+{
+  "id": "kurusu-tengu",
+  "name": "Kurusu & Tengu",
+  "user_name": "Kurusu",
+  "partner_name": "Tengu",
+  "title": "Tamashi User, Brawler",
+  "universe": "DREAMS",
+  "difficulty": 1,
+  "types": [
+    "mystic"
+  ],
+  "portrait": "kurusu-tengu/portrait.png",
+  "art": "kurusu-tengu/art.png",
+  "health": 15,
+  "sanity": 14,
+  "tamashi": 5,
+  "speed": 18,
+  "die": 20,
+  "effects": null,
+  "abilities": [
+    {
+      "name": "Sign of the Omen",
+      "text": "On a Pinch, you may discard 3 Sanity to perform a Mystic Foresee as a Free Quick Action."
+    },
+    {
+      "name": "Clown's Tricks",
+      "text": "If Kurusu is Focused, he may dodge a move as if it was Erratic, unless the user is also Focused, rolled a crit or succeeded at aiming. Kurusu does not get reaction bonuses from this dodge, and this ability does not apply to Mental, Bright, Sound or Horror damage."
+    }
+  ],
+  "moves": [
+    {
+      "section": "Weapon Moves",
+      "min": 6,
+      "name": "Saber Slash",
+      "element": "metal",
+      "category": "physical",
+      "range": "close",
+      "text": "Sharp. Slash with your saber (1d2). Crit: Stab with the saber (1d8), Pierce.",
+      "tags": [
+        "Sharp",
+        "Pierce"
+      ],
+      "effects": {
+        "user": "self",
+        "target": "enemy",
+        "onHit": [
+          {
+            "type": "damage",
+            "dice": "1d2"
+          }
+        ],
+        "onCrit": [
+          {
+            "type": "damage",
+            "dice": "1d8"
+          }
+        ],
+        "onMiss": []
+      }
+    },
+    {
+      "section": "Weapon Moves",
+      "min": 12,
+      "name": "Parry",
+      "element": "metal",
+      "category": "physical",
+      "range": "close",
+      "text": "Counter. Fend away an attack and Riposte. Wins clash unless against Fencers.",
+      "tags": [
+        "Counter",
+        "Riposte"
+      ],
+      "effects": {
+        "user": "self",
+        "target": "defense",
+        "defense": "counter",
+        "onHit": [],
+        "onCrit": [],
+        "onMiss": []
+      }
+    },
+    {
+      "section": "User Moves",
+      "min": 6,
+      "name": "Evoke",
+      "element": "armor",
+      "category": "status",
+      "range": "close",
+      "text": "Summon your Tamashi's physical form, unlocking Tamashi moves. Crit: Quick Action.",
+      "tags": [
+        "Quick Action"
+      ],
+      "effects": {
+        "user": "self",
+        "target": "self",
+        "onHit": [
+          {
+            "type": "summon"
+          }
+        ],
+        "onCrit": [
+          {
+            "type": "summon"
+          },
+          {
+            "type": "quick"
+          }
+        ],
+        "onMiss": []
+      }
+    },
+    {
+      "section": "User Moves",
+      "min": 6,
+      "name": "Trickster's Gaze",
+      "element": "mystic",
+      "category": "status",
+      "range": "mid",
+      "text": "Intimidate (1d2). Glare to dissuade the weak-willed. Hit: Target is Vulnerable. Crit: 1d4.",
+      "tags": [
+        "Intimidate",
+        "Vulnerable"
+      ],
+      "effects": {
+        "user": "self",
+        "target": "enemy",
+        "onHit": [
+          {
+            "type": "sanity",
+            "dice": "1d2"
+          },
+          {
+            "type": "vulnerable",
+            "to": "target"
+          }
+        ],
+        "onCrit": [
+          {
+            "type": "sanity",
+            "dice": "1d4"
+          },
+          {
+            "type": "vulnerable",
+            "to": "target"
+          }
+        ],
+        "onMiss": []
+      }
+    },
+    {
+      "section": "User Moves",
+      "min": 9,
+      "name": "Mystic Foresee",
+      "element": "mystic",
+      "category": "status",
+      "range": "self",
+      "text": "Catch a glimpse of the future, becoming Focused. May Detect fighters. Crit: Quick Action.",
+      "tags": [
+        "Focused",
+        "Detect",
+        "Quick Action"
+      ],
+      "effects": {
+        "user": "self",
+        "target": "self",
+        "onHit": [
+          {
+            "type": "focus"
+          }
+        ],
+        "onCrit": [
+          {
+            "type": "focus"
+          },
+          {
+            "type": "quick"
+          }
+        ],
+        "onMiss": []
+      }
+    },
+    {
+      "section": "User Moves",
+      "min": 12,
+      "name": "Cloak of Disguise",
+      "element": "mystic",
+      "category": "special",
+      "range": "close",
+      "text": "Counter. Flap your cape. If successful, attackers turn Vulnerable. Crit: Deal 1d2 damage.",
+      "tags": [
+        "Counter",
+        "Vulnerable"
+      ],
+      "effects": {
+        "user": "self",
+        "target": "defense",
+        "defense": "counter",
+        "onHit": [
+          {
+            "type": "vulnerable",
+            "to": "target"
+          }
+        ],
+        "onCrit": [
+          {
+            "type": "vulnerable",
+            "to": "target"
+          },
+          {
+            "type": "damage",
+            "dice": "1d2"
+          }
+        ],
+        "onMiss": []
+      }
+    },
+    {
+      "section": "User Moves",
+      "min": 12,
+      "name": "Energy Blast",
+      "element": "mystic",
+      "category": "physical",
+      "range": "close",
+      "text": "Blunt (1d4). If Health = 8, d6. If Health = 6, Superarmor. Crit: Powered. Pinch: Sure Crit.",
+      "tags": [
+        "Blunt",
+        "Superarmor"
+      ],
+      "effects": {
+        "user": "self",
+        "target": "enemy",
+        "onHit": [
+          {
+            "type": "damage",
+            "dice": "1d4"
+          }
+        ],
+        "onCrit": [],
+        "onMiss": []
+      }
+    },
+    {
+      "section": "Gadget Moves",
+      "min": 9,
+      "name": "Med Spray",
+      "element": "heart",
+      "category": "special",
+      "range": "contact",
+      "text": "A remedy to mend skin (1d2). Cures Bleeding. Crit: 1d4, Quick Action.",
+      "tags": [
+        "Heal",
+        "Quick Action"
+      ],
+      "effects": {
+        "user": "self",
+        "target": "self",
+        "onHit": [
+          {
+            "type": "heal",
+            "dice": "1d2"
+          }
+        ],
+        "onCrit": [
+          {
+            "type": "heal",
+            "dice": "1d4"
+          },
+          {
+            "type": "quick"
+          }
+        ],
+        "onMiss": []
+      }
+    },
+    {
+      "section": "Gadget Moves",
+      "min": 9,
+      "name": "Grappling Hook",
+      "element": "metal",
+      "category": "physical",
+      "range": "long",
+      "text": "Hook a target (1d2). Hit: Combo Energy Blast. Alt: Do a Long dash. Crit: Quick Action.",
+      "tags": [
+        "Combo",
+        "Quick Action"
+      ],
+      "effects": {
+        "user": "self",
+        "target": "enemy",
+        "onHit": [
+          {
+            "type": "damage",
+            "dice": "1d2"
+          }
+        ],
+        "onCrit": [
+          {
+            "type": "damage",
+            "dice": "1d2"
+          },
+          {
+            "type": "quick"
+          }
+        ],
+        "onMiss": []
+      }
+    },
+    {
+      "section": "Tamashi Moves",
+      "min": 6,
+      "name": "Fan Strike",
+      "element": "mystic",
+      "category": "physical",
+      "range": "close",
+      "text": "Blunt. Tengu strikes (1d2). Hit: Combo Fan Blow. Crit: Target is Vulnerable and Winded.",
+      "tags": [
+        "Blunt",
+        "Combo",
+        "Vulnerable"
+      ],
+      "effects": {
+        "user": "tamashi",
+        "target": "enemy",
+        "onHit": [
+          {
+            "type": "damage",
+            "dice": "1d2"
+          }
+        ],
+        "onCrit": [
+          {
+            "type": "damage",
+            "dice": "1d2"
+          },
+          {
+            "type": "vulnerable",
+            "to": "target"
+          }
+        ],
+        "onMiss": []
+      }
+    },
+    {
+      "section": "Tamashi Moves",
+      "min": 9,
+      "name": "Fan Pull",
+      "element": "wind",
+      "category": "special",
+      "range": "mid",
+      "text": "Quick Action. Tengu's fan draws nearer all targets in a cone. Crit: Targets are Vulnerable.",
+      "tags": [
+        "Quick Action",
+        "Pull",
+        "Vulnerable"
+      ],
+      "effects": null
+    },
+    {
+      "section": "Tamashi Moves",
+      "min": 12,
+      "name": "Fan Blow",
+      "element": "wind",
+      "category": "special",
+      "range": "mid",
+      "text": "Tengu's fan pushes targets in a cone. Blunt against Vulnerable (1d4). Crit: Push further.",
+      "tags": [
+        "Push",
+        "Blunt",
+        "Vulnerable"
+      ],
+      "effects": null
+    },
+    {
+      "section": "Tamashi Moves",
+      "min": 15,
+      "name": "Flight Trick",
+      "element": "mystic",
+      "category": "physical",
+      "range": "dash",
+      "text": "Blunt. Tengu rushes unexpectedly (1d10). High priority. Sudden. Predictable after hit.",
+      "tags": [
+        "Blunt",
+        "High priority",
+        "Sudden"
+      ],
+      "effects": {
+        "user": "tamashi",
+        "target": "enemy",
+        "onHit": [
+          {
+            "type": "damage",
+            "dice": "1d10"
+          }
+        ],
+        "onCrit": [],
+        "onMiss": []
+      }
+    }
+  ],
+  "spectacle": {
+    "name": "High-Heavy Crash",
+    "text": "In a Mid range, Kurusu summons Tengu to fan a target high in the air. Then, he fires his grappling hook at them (1d2) and forces them back to the ground (1d6), downing them."
+  },
+  "finisher": {
+    "cost": 18,
+    "name": "Energy Overload"
+  },
+  "traits": [
+    {
+      "name": "Acrobat",
+      "note": null,
+      "text": "Fighter can Dreamscape jump as a Quick Action, and their turn doesn't end on moving to high ground."
+    },
+    {
+      "name": "Agile",
+      "note": null,
+      "text": "Fighter may choose to Sprint as a Quick Action. If done so, the move becomes Erratic."
+    },
+    {
+      "name": "Meditator",
+      "note": null,
+      "text": "As a Free Action, fighter can Concentrate to restore 1d2 Sanity per turn. While so, fighter is Vulnerable."
+    }
+  ],
+  "add_ons": [
+    {
+      "name": "Tiny Top Hat",
+      "image": "kurusu-tengu/add-ons/tiny-top-hat.png",
+      "flavor": "That day, Kurusu picked a different hat.",
+      "text": "Kurusu has 5 extra Sanity."
+    },
+    {
+      "name": "Tengu Mask",
+      "image": "kurusu-tengu/add-ons/tengu-mask.png",
+      "flavor": "Kurusu once wore the face of his Tamashi.",
+      "text": "Fan Strike: On hit, target is Vulnerable."
+    },
+    {
+      "name": "Butler's Bowtie",
+      "image": "kurusu-tengu/add-ons/butlers-bowtie.png",
+      "flavor": "Feels like a long time since we've trained in the tower.",
+      "text": "Cloak of Disguise: On hit, Pushes target. Crit: Target is Launched."
+    },
+    {
+      "name": "Sakura Flower",
+      "image": "kurusu-tengu/add-ons/sakura-flower.png",
+      "flavor": "The Heartchangers came together on that tuesday night.",
+      "text": "When fighting alongside an ally, whenever you become Focused, one other ally of your choice also becomes Focused."
+    },
+    {
+      "name": "Cinema Club Photo",
+      "image": "kurusu-tengu/add-ons/cinema-club-photo.png",
+      "flavor": "\"What is the true meaning of the Cinema Club? Fancy clothes and masks may not necessarily connect to movies, but what about the mystic? Maybe a world of dreams? (...) How can I join?\" - Kurusu",
+      "text": "Kurusu can enable Sign of the Omen without being on a Pinch."
+    },
+    {
+      "name": "0 - The Fool",
+      "image": "kurusu-tengu/add-ons/0-the-fool.png",
+      "flavor": "\"From this day on... We are the Heartchangers! We come together to save Aiyuo... To save the world!\" - Kurusu",
+      "text": "Kurusu begins the game with 6 Mystic Tokens. Every time he takes damage, he loses a token. When he loses all tokens, he turns Powered. Then, regain all tokens independently on whether the move hit or not. These tokens are not discarded on being downed."
+    }
+  ]
+}

@@ -4,7 +4,8 @@
  * no Java). Nenhuma regra mora aqui.
  * ============================================================ */
 
-export type PlayerId = "p1" | "p2";
+export type PlayerId = string
+export type TeamId = string
 
 export type Hex = { col: number; row: number };
 
@@ -12,8 +13,8 @@ export type Hex = { col: number; row: number };
 
 export type DistanceRange = "contact" | "close" | "mid" | "long";
 export type DashRange = "shortDash" | "dash" | "longDash";
-export type Range = DistanceRange | DashRange | "self";
-
+export type SightRange = 'sight' | 'beam' | 'field'
+export type Range = DistanceRange | DashRange | SightRange | 'self'
 /* ---------- golpes ---------- */
 
 export type Effect =
@@ -29,7 +30,7 @@ export type Move = {
   range: Range;
   min: number;
   text: string;
-  target: "enemy" | "self" | "defense";
+  target: 'enemy' | 'ally' | 'any' | 'self' | 'defense'  
   defense?: "counter" | "guard";
   maxArmor?: number;
   onHit?: Effect[];
@@ -67,7 +68,7 @@ export const elementTypes = {
   dark: "Dark",
   electric: "Electric",
   fire: "Fire",
-  ground: "Ground",
+  earth: "Earth",
   heart: "Heart",
   hive: "Hive",
   ice: "Ice",
@@ -77,14 +78,17 @@ export const elementTypes = {
   monster: "Monster",
   mystic: "Mystic",
   nature: "Nature",
-  normal: "Normal",
+  neutral: "Neutral",
   chemya: "Chemya",
   rock: "Rock",
   soul: "Soul",
-  steel: "Steel",
+  metal: "Metal",
   typeless: "Typeless",
   water: "Water",
   wind: "Wind",
+  cosmic: "Cosmic",
+  omni: "Omni",
+  aether: "Aether"
 } as const;
 
 export type ElementId = keyof typeof elementTypes;
@@ -105,13 +109,19 @@ export type Unit = {
   focused: boolean;
 };
 
+/** O que muda durante a partida para cada jogador. */
 export type Player = {
-  characterId: string;
-  sanity: number;
-  armor: number;
-  mana: number | null;
-  tamashiCooldown: number;
-};
+  id: PlayerId
+  team: TeamId
+  characterId: string
+  sanity: number
+  armor: number
+  mana: number | null
+  tamashiCooldown: number
+  defeated: boolean
+}
+
+export type MatchSetup = { characterId: string; team: TeamId }[]
 
 export type PendingAttack = {
   actorId: string;
@@ -123,7 +133,8 @@ export type PendingAttack = {
 export type DefenseRollChoice =
   | { type: "dodge" }
   | { type: "move"; moveId: string };
-export type DefenseChoice =
+
+  export type DefenseChoice =
   | DefenseRollChoice
   | { type: "take" }
   | { type: "protect" };
@@ -139,13 +150,13 @@ export type Phase =
       choice: DefenseRollChoice;
       roll: number;
     }
-  | { name: "over"; winner: PlayerId };
+  | { name: 'over'; winner: TeamId }
 
 export type Game = {
-  players: Record<PlayerId, Player>;
-  units: Unit[];
-  round: number;
-  order: PlayerId[];
+  players: Player[]
+  units: Unit[]
+  round: number
+  order: PlayerId[]
   turnIndex: number;
   moved: boolean;
   acted: boolean;
