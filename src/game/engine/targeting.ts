@@ -51,8 +51,8 @@ export function blockReason(game: Game, actorId: string, moveId: string): string
   const move = moveOf(game, actor, moveId)
   const player = playerById(game, actor.owner)
 
+  if (move.target === 'defense') return 'Golpe de defesa: aparece quando você é atacado'
   if (game.acted) return 'Ação já usada neste turno'
-  if (move.target === 'defense') return 'Golpe de defesa: aparece quando você é atacada'
   if (player.mana !== null && player.mana < 1) return 'Sem mana'
   if (move.maxArmor !== undefined && player.armor > move.maxArmor) {
     return `Só com ${move.maxArmor} Armor Tokens ou menos`

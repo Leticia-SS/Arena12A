@@ -4,12 +4,13 @@ import { CharacterPreview } from '../components/CharacterPreview'
 import { PlayerSlot } from '../components/PlayerSlot'
 import { TurnBanner } from '../components/TurnBanner'
 import { characters, getCharacter } from '../data/characters'
+import type { Mode } from '../game/modes'
 
-/** Um personagem confirmado por jogador (null = ainda não escolheu). */
 export type Picks = (string | null)[]
 
 type Props = {
   picks: Picks
+  mode: Mode
   onPick: (player: number, characterId: string) => void
   onFight: () => void
   onBack: () => void

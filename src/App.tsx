@@ -4,6 +4,7 @@ import { CharacterScreen, type Picks } from './screens/CharacterScreen'
 import { HomeScreen } from './screens/HomeScreen'
 import { InstructionsScreen } from './screens/InstructionsScreen'
 import { ModeScreen } from './screens/ModeScreen'
+import { FightScreen } from './screens/FightScreen'
 
 type Screen = 'home' | 'instructions' | 'mode' | 'characters' | 'fight'
 
@@ -42,19 +43,12 @@ function App() {
           onBack={() => setScreen('mode')}
         />
       )}
-      {screen === 'fight' && (
-        <div className="center">
-          <div className="card">
-            <h2>Combate em construção</h2>
-            <p>A luta entra no passo 3. A partida já está montada:</p>
-            <ul>
-              {buildSetup(picks as string[], mode).map((p, i) => (
-                <li key={i}>J{i + 1}: {p.characterId} ({p.team})</li>
-              ))}
-            </ul>
-            <button className="btn secondary" onClick={() => setScreen('characters')}>Voltar</button>
-          </div>
-        </div>
+            {screen === 'fight' && (
+        <FightScreen
+          setup={buildSetup(picks as string[], mode)}
+          onChange={() => setScreen('characters')}
+          onHome={() => setScreen('home')}
+        />
       )}
     </main>
   )

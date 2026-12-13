@@ -3,20 +3,17 @@ import type { Character } from '../game/types'
 import { CharacterStats } from './CharacterStats'
 import { Portrait } from './Portrait'
 
+
 type Props = {
-  /** jogador que está escolhendo (0 = J1...) */
   player: number
-  /** personagem clicado, ainda sem confirmar */
   character: Character | null
   onConfirm: () => void
   onCancel: () => void
 }
 
-/** Prévia do personagem clicado: só vale depois de apertar Confirmar. */
 export function CharacterPreview({ player, character, onConfirm, onCancel }: Props) {
   const color = { '--c': `var(--p${player + 1})` } as CSSProperties
 
-  // ninguém clicado ainda: só avisa de quem é a vez
   if (!character) {
     return (
       <div className="preview waiting" style={color} role="status">

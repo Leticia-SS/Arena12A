@@ -9,7 +9,7 @@ export { createGame } from './setup'
 export { moveTiles, moveUnit } from './movement'
 export { useMove, confirmRoll } from './combat'
 export { defend, canProtect, defenseMoves } from './defense'
-export { endTurn } from './turn'
+export { endTurn, hasActionsLeft } from './turn'
 export { targetsFor, blockReason } from './targeting'
 export { effectiveSpeed, movementOf } from './speed'
 export {
